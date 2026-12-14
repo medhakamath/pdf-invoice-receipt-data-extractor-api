@@ -4,11 +4,31 @@ Extract structured JSON fields (invoice number, date, vendor name, vendor email,
 
 🔗 **Get your free API key:** [PDF Invoice & Receipt Data Extractor on RapidAPI](https://rapidapi.com/medhakamath/api/pdf-invoice-receipt-data-extractor) *(50 free requests/month)*
 
+📦 **Official Python SDK (PyPI):** [pdf-invoice-extractor on PyPI](https://pypi.org/project/pdf-invoice-extractor/0.1.0/)
 
 ## Endpoints
 - **`POST /v1/parse-pdf-url`** — Fetches a PDF from a public HTTPS URL and extracts structured invoice JSON.
 - **`POST /v1/parse-pdf-file`** — Accepts a direct `.pdf` file upload (`multipart/form-data`) and returns extracted fields.
 - **`POST /v1/parse-invoice-text`** — Parses raw invoice text into structured accounting JSON.
+
+## Option 1: Official Python SDK (Recommended)
+
+Install the package from PyPI:
+
+```bash
+pip install pdf-invoice-extractor
+```
+
+### Parse Files, Links, and Text in Python
+
+```python
+from pdf_invoice_extractor import PDFInvoiceExtractorClient
+
+parser = PDFInvoiceExtractorClient(api_key="YOUR_KEY_HERE")
+doc_data = parser.parse_pdf_file("receipt.pdf")
+link_data = parser.parse_pdf_url("https://example.org")
+print(doc_data, link_data)
+```
 
 ## Quick Start (Python)
 
@@ -46,3 +66,8 @@ print(response.json())
 "total_amount": 295.0
 }
 ```
+---
+
+## License
+
+MIT — Free for personal and commercial projects. Powered by [PDF Invoice & Receipt Data Extractor on RapidAPI](https://rapidapi.com/medhakamath/api/pdf-invoice-receipt-data-extractor).
